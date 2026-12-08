@@ -50,7 +50,7 @@ const education = [
 ];
 
 const work = [
-  ["Associate Software Engineer @ Tesla"],
+  ["Simulation @ Tesla"],
   ["Research Engineer @ Brown HCI"],
   ["Technical Director Intern @ Pixar"],
   ["VR Software Engineering Intern @ Bayer"],
