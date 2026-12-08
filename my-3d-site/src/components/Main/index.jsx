@@ -21,8 +21,17 @@ const videoUrls = [
   "Marathon_rock",
 ];
 
+const imageBaseUrl =
+  "https://iverychendotcombucket.s3.us-east-2.amazonaws.com/Videos";
+
+const media = [
+  ...videoUrls.map((url) => ({ url })),
+  { url: `${imageBaseUrl}/Burden.png`, alt: "Burden" },
+  { url: `${imageBaseUrl}/WorkLifeBalance.JPG`, alt: "Work Life Balance" },
+];
+
 export default class MainPage extends React.PureComponent {
   render() {
-    return <VideoPlayerContainer videoUrls={videoUrls} />;
+    return <VideoPlayerContainer media={media} />;
   }
 }

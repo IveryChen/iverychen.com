@@ -9,114 +9,54 @@ export default function makePosition({
 }) {
   const availableWidth = screenWidth - 2 * gutter;
 
-  const maxCols =
-    Math.floor(availableWidth / (minVideoWidth + gap)) > 3
-      ? 3
-      : Math.floor(availableWidth / (minVideoWidth + gap));
+  const maxCols = Math.max(
+    1,
+    Math.min(3, Math.floor(availableWidth / (minVideoWidth + gap)))
+  );
+  const expandedTiles = maxCols > 1 ? 3 : 0;
+  const numRows = Math.ceil((numVideos + expandedTiles) / maxCols);
 
-  const numRows = Math.ceil(numVideos / maxCols);
-
-  let videoWidth = Math.max(
+  const videoWidth = Math.max(
     minVideoWidth,
     (availableWidth - (maxCols - 1) * gap) / maxCols
   );
-  let videoHeight = videoWidth / aspectRatio;
+  const videoHeight = videoWidth / aspectRatio;
+  const span = maxCols > 1 ? 2 : 1;
+  const activeCol = Math.min(activeIndex % maxCols, maxCols - span);
+  const activeRow = Math.min(Math.floor(activeIndex / maxCols), numRows - span);
 
-  const positions = { pos: [], spot: [] };
-  const occupied = Array(numRows * maxCols).fill(false);
+  const positions = { pos: [] };
+  let nextCell = 0;
 
-  const markOccupied = (col, row, spanCols, spanRows) => {
-    for (let r = row; r < row + spanRows; r++) {
-      for (let c = col; c < col + spanCols; c++) {
-        if (r < numRows && c < maxCols) {
-          occupied[r * maxCols + c] = true;
-        }
-      }
-    }
+  const isExpandedCell = (cell) => {
+    const col = cell % maxCols;
+    const row = Math.floor(cell / maxCols);
+    return (
+      col >= activeCol &&
+      col < activeCol + span &&
+      row >= activeRow &&
+      row < activeRow + span
+    );
   };
 
-  const findNextAvailableSpot = (startCol, startRow, spanX, spanY) => {
-    for (let row = startRow; row < numRows; row++) {
-      for (let col = startCol; col < maxCols; col++) {
-        if (col + spanX <= maxCols && row + spanY <= numRows) {
-          let fits = true;
-          for (let r = row; r < row + spanY; r++) {
-            for (let c = col; c < col + spanX; c++) {
-              if (occupied[r * maxCols + c]) {
-                fits = false;
-                break;
-              }
-            }
-            if (!fits) break;
-          }
-          if (fits) return { col, row };
-        }
-      }
+  for (let index = 0; index < numVideos; index++) {
+    const isActive = index === activeIndex;
+    const tileSpan = isActive ? span : 1;
+
+    while (isExpandedCell(nextCell)) {
+      nextCell++;
     }
-    throw new Error("No available spot found");
-  };
 
-  for (let i = 0; i < numVideos; i++) {
-    let col, row, x, y;
-    let spanCols = 1;
-    let spanRows = 1;
-
-    col = i % maxCols;
-    row = Math.floor(i / maxCols);
-
-    if (i === activeIndex) {
-      let spanWidth = videoWidth;
-      let spanHeight = videoHeight;
-
-      if (maxCols > 1) {
-        spanWidth = 2 * (videoWidth + gap) - gap;
-        spanHeight = 2 * (videoHeight + gap) - gap;
-        spanCols = 2;
-        spanRows = 2;
-      }
-
-      x = gutter + col * (videoWidth + gap);
-      y = gutter + row * (videoHeight + gap);
-
-      if (col + spanCols > maxCols) {
-        col = Math.max(col - 1, 0);
-        x = gutter + col * (videoWidth + gap);
-      }
-      if (row + spanRows > numRows) {
-        row = Math.max(row - 1, 0);
-        y = gutter + row * (videoHeight + gap);
-      }
-
-      markOccupied(col, row, spanCols, spanRows);
-
-      positions.spot.push({ col, row });
-      positions.pos.push({ x, y, width: spanWidth, height: spanHeight });
-    } else {
-      try {
-        const { col: newCol, row: newRow } = findNextAvailableSpot(
-          col,
-          row,
-          1,
-          1
-        );
-
-        x = gutter + newCol * (videoWidth + gap);
-        y = gutter + newRow * (videoHeight + gap);
-
-        markOccupied(newCol, newRow, 1, 1);
-
-        positions.spot.push({ col: newCol, row: newRow });
-        positions.pos.push({ x, y, width: videoWidth, height: videoHeight });
-      } catch (e) {
-        console.error(e.message);
-      }
-    }
+    const cell = isActive ? activeRow * maxCols + activeCol : nextCell++;
+    const col = cell % maxCols;
+    const row = Math.floor(cell / maxCols);
+    positions.pos.push({
+      x: gutter + col * (videoWidth + gap),
+      y: gutter + row * (videoHeight + gap),
+      width: tileSpan * videoWidth + (tileSpan - 1) * gap,
+      height: tileSpan * videoHeight + (tileSpan - 1) * gap,
+    });
   }
 
-  return {
-    occupied,
-    positions,
-    maxCols,
-    numRows,
-  };
+  return { positions };
 }

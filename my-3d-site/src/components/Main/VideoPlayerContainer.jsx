@@ -1,4 +1,3 @@
-import { map } from "lodash";
 import React from "react";
 import Measure from "react-measure";
 
@@ -9,7 +8,6 @@ import makePosition from "./makePosition";
 const aspectRatio = 16 / 9;
 const gap = 16;
 const gutter = 16;
-const numVideos = 19;
 const minVideoWidth = 300;
 
 export default class VideoPlayerContainer extends React.Component {
@@ -36,17 +34,17 @@ export default class VideoPlayerContainer extends React.Component {
   };
 
   render() {
-    const { videoUrls } = this.props;
+    const { media } = this.props;
     const { dimensions, activeIndex } = this.state;
     const { width: screenWidth } = dimensions;
 
-    const { occupied, positions } = makePosition({
+    const { positions } = makePosition({
       activeIndex,
       aspectRatio,
       gap,
       gutter,
       screenWidth,
-      numVideos,
+      numVideos: media.length,
       minVideoWidth,
     });
 
@@ -59,7 +57,7 @@ export default class VideoPlayerContainer extends React.Component {
             position="relative"
             ref={measureRef}
           >
-            {map(videoUrls, (url, index) => {
+            {media.map(({ url, alt }, index) => {
               return (
                 <Box
                   display="block"
@@ -71,6 +69,7 @@ export default class VideoPlayerContainer extends React.Component {
                   transition="all 0.3s ease"
                 >
                   <VideoPlayer
+                    alt={alt}
                     height={positions.pos[index]?.height}
                     id={index}
                     isActive={activeIndex === index}
