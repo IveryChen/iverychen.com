@@ -51,7 +51,6 @@ export default class Photo extends React.PureComponent {
               alt={image}
               style={{
                 aspectRatio: isVertical ? "9/16" : "16/9",
-                objectFit: "contain",
                 objectFit: "cover",
                 width: "100%",
               }}
