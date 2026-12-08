@@ -1,89 +1,25 @@
 import React from "react";
-import Measure from "react-measure";
 
-import Box from "../Box";
 import VideoPlayer from "./VideoPlayer";
-import makePosition from "./makePosition";
 
-const aspectRatio = 16 / 9;
-const gap = 16;
-const gutter = 16;
-const minVideoWidth = 300;
-
-export default class VideoPlayerContainer extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      activeIndex: 0,
-      dimensions: { width: 0, height: 0 },
-    };
-  }
-
-  handleResize = (contentRect) => {
-    if (contentRect && contentRect.bounds) {
-      this.setState({
-        dimensions: {
-          width: contentRect.bounds.width,
-          height: contentRect.bounds.height,
-        },
-      });
-    }
-  };
-  handleClick = (id) => {
-    this.setState({ activeIndex: id });
-  };
-
-  render() {
-    const { media } = this.props;
-    const { dimensions, activeIndex } = this.state;
-    const { width: screenWidth } = dimensions;
-
-    const { positions } = makePosition({
-      activeIndex,
-      aspectRatio,
-      gap,
-      gutter,
-      screenWidth,
-      numVideos: media.length,
-      minVideoWidth,
-    });
-
-    return (
-      <Measure bounds onResize={this.handleResize}>
-        {({ measureRef }) => (
-          <Box
-            display="block"
-            height="100vh"
-            position="relative"
-            ref={measureRef}
+export default function VideoPlayerContainer({ groups, onOpen }) {
+  return (
+    <section aria-label="Earlier videos" className="archive-gallery">
+      {groups.map(([lead, ...support]) => (
+        <div className="archive-group" key={lead.url}>
+          <div className="archive-lead">
+            <VideoPlayer work={lead} onOpen={onOpen} />
+          </div>
+          <div
+            className="archive-support"
+            data-count={support.length}
           >
-            {media.map(({ url, alt }, index) => {
-              return (
-                <Box
-                  display="block"
-                  key={index}
-                  left={0}
-                  position="absolute"
-                  top={0}
-                  transform={`translate3d(${positions.pos[index]?.x}px, ${positions.pos[index]?.y}px, 0)`}
-                  transition="all 0.3s ease"
-                >
-                  <VideoPlayer
-                    alt={alt}
-                    height={positions.pos[index]?.height}
-                    id={index}
-                    isActive={activeIndex === index}
-                    key={url}
-                    onClick={() => this.handleClick(index)}
-                    url={url}
-                    width={positions.pos[index]?.width}
-                  />
-                </Box>
-              );
-            })}
-          </Box>
-        )}
-      </Measure>
-    );
-  }
+            {support.map((work) => (
+              <VideoPlayer key={work.url} work={work} onOpen={onOpen} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  );
 }
