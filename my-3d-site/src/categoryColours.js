@@ -9,7 +9,6 @@ const categoryColours = {
     "AR/VR/MR": "#FF97B6",
     "UX Research": "#D7FF97",
     "Blender": "#FF9797",
-    "Substance Painter": "#FFF8BB",
     "Game Design": "#BE97FF",
     "AWS": "#FFC1FF",
     "Computer Graphics": "#9F97FF",
