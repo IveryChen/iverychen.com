@@ -12,24 +12,8 @@ const archiveGroups = [
   ],
   [
     ["Monday_duck_2", "Rubber duck"],
-    ["Monday_kid", "Girl on the purple carpet"],
-    ["Monday_subway_2", "Subway"],
-  ],
-  [
     ["Marathon_ring", "Girl on the staircase"],
-    ["Marathon_switch", "Switch"],
-    ["Marathon_surprise", "Surprise"],
-  ],
-  [
-    ["Monday_raccoon", "Raccoon"],
-    ["Monday_corridor_2", "Corridor"],
-    ["Monday_bus_1", "Bus"],
-  ],
-  [
     ["Monday_garden", "Garden"],
-    ["Monday_garden_2", "Garden exterior"],
-    ["Marathon_threesteps", "Three steps"],
-    ["Marathon_rock", "Rock"],
   ],
 ].map((group) =>
   group.map(([filename, title]) => ({
