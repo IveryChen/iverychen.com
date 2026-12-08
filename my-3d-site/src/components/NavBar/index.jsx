@@ -5,7 +5,6 @@ import { IoMenu } from "react-icons/io5";
 
 import Box from "../Box";
 import Text from "../Text";
-import images from "../../imageImports";
 
 const StyledBox = styled(Box)`
   @media (min-width: 768px) {
