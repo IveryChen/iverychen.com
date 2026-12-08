@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import { map } from "lodash";
 import React, { useEffect, useState, useRef } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import jsonData from "../../data";
 import images from "../../imageImports";
