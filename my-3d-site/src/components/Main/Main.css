@@ -76,6 +76,27 @@
   cursor: pointer;
 }
 
+.gallery-youtube {
+  width: min(900px, calc(100vw - 32px), max(240px, calc((100dvh - 96px) * 16 / 9)));
+}
+
+.gallery-youtube iframe {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: black;
+}
+
+.gallery-youtube a {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  color: white;
+  font-size: 0.875rem;
+}
+
 .featured-second-row {
   grid-template-columns: minmax(0, 1.017fr) minmax(0, 1.334fr);
 }

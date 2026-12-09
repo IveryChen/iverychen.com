@@ -6,7 +6,7 @@ import "./Main.css";
 const archiveBaseUrl = "https://d2skwsfewsc9s1.cloudfront.net/Videos";
 const archiveGroups = [
   [
-    ["Messenger", "Messenger"],
+    ["Messenger", "Messenger", "i3qxz_B8CB0"],
     ["Monday_clothes", "Laundry"],
     ["Monday_meatshop", "Meat shop"],
   ],
@@ -16,8 +16,9 @@ const archiveGroups = [
     ["Monday_garden", "Garden"],
   ],
 ].map((group) =>
-  group.map(([filename, title]) => ({
+  group.map(([filename, title, youtubeId]) => ({
     title,
+    youtubeId,
     url: `${archiveBaseUrl}/${filename}.mp4`,
     video: true,
   }))
@@ -178,7 +179,23 @@ export default function MainPage() {
         <form method="dialog">
           <button aria-label="Close viewer" type="submit">×</button>
         </form>
-        {selectedWork?.video ? (
+        {selectedWork?.youtubeId ? (
+          <div className="gallery-youtube">
+            <iframe
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              src={`https://www.youtube-nocookie.com/embed/${selectedWork.youtubeId}?autoplay=1`}
+              title={`${selectedWork.title} on YouTube`}
+            />
+            <a
+              href={`https://www.youtube.com/watch?v=${selectedWork.youtubeId}`}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Open in YouTube
+            </a>
+          </div>
+        ) : selectedWork?.video ? (
           <video
             aria-label={selectedWork.title}
             autoPlay
