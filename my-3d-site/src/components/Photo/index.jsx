@@ -1,6 +1,5 @@
 import styled from "@emotion/styled";
-import React from "react";
-import { map } from "lodash";
+import React, { useRef, useState } from "react";
 
 import Box from "../Box";
 
@@ -34,31 +33,60 @@ const images = [
 ];
 
 const StyledBox = styled(Box)`
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 
   @media (min-width: 768px) {
     grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
   }
 `;
 
-export default class Photo extends React.PureComponent {
-  render() {
-    return (
+const photoBaseUrl = "https://d2skwsfewsc9s1.cloudfront.net/Photography";
+
+export default function Photo() {
+  const dialog = useRef(null);
+  const [selectedImage, setSelectedImage] = useState(null);
+
+  function openImage(image) {
+    setSelectedImage(image);
+    dialog.current.showModal();
+  }
+
+  return (
+    <>
       <StyledBox display="grid" gap="16px" p="16px">
-        {map(images, ([image, isVertical], index) => (
-          <Box alignContent="center" key={index} overflow="hidden">
-            <img
-              alt={image}
-              style={{
-                aspectRatio: isVertical ? "9/16" : "16/9",
-                objectFit: "cover",
-                width: "100%",
-              }}
-              src={`https://d2skwsfewsc9s1.cloudfront.net/Photography/${image}`}
-            />
+        {images.map(([image, isVertical]) => (
+          <Box alignContent="center" key={image} overflow="hidden">
+            <button
+              aria-label={`Enlarge ${image}`}
+              className="featured-photo"
+              onClick={() => openImage(image)}
+              type="button"
+            >
+              <img
+                alt={image}
+                style={{
+                  aspectRatio: isVertical ? "9/16" : "16/9",
+                  objectFit: "cover",
+                }}
+                src={`${photoBaseUrl}/${image}`}
+              />
+            </button>
           </Box>
         ))}
       </StyledBox>
-    );
-  }
+      <dialog
+        aria-label={selectedImage || "Photo viewer"}
+        className="featured-photo-dialog"
+        onClose={() => setSelectedImage(null)}
+        ref={dialog}
+      >
+        <form method="dialog">
+          <button aria-label="Close viewer" type="submit">×</button>
+        </form>
+        {selectedImage && (
+          <img alt={selectedImage} src={`${photoBaseUrl}/${selectedImage}`} />
+        )}
+      </dialog>
+    </>
+  );
 }
