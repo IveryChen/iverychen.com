@@ -28,7 +28,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  cursor: zoom-in;
+  cursor: grab;
 }
 
 .featured-photo img,
@@ -162,10 +162,6 @@
 .vimeo-works {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-bottom: 16px;
-}
-
-.vimeo-tile {
-  cursor: pointer;
 }
 
 .vimeo-tile img {
