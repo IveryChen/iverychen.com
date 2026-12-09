@@ -32,7 +32,6 @@ const StyledSection = styled(Box)`
 `;
 
 const introduction = [
-  ["I’m Ivery, a software engineer and 3D artist."],
   [
     "I like to play with fabrics, textures, patterns, the human figure, and interior spaces across photography, sketching, and Blender.",
   ],
