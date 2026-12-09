@@ -54,20 +54,10 @@ const work = [
   ["AR Developer @ NASA"],
 ];
 
-const skills = [
-  [
-    "C#, C++, Python, OpenCV, JavaScript, Scala, Three.js, React, HTML, CSS, Git, WebGL, GLSL, SQL, AFrame, Qt, Linux",
-  ],
-  [
-    " Figma, Unity, Blender, Maya, Houdini, Nuke, Katana, Substance Painter, Adobe Suite (PR, AE, PS, AI, AU), Arduino",
-  ],
-];
-
 const config = [
   ["01 — INTRODUCTION", "introduction", introduction],
-  ["02 — EDUCATION", "education", education],
-  ["03 — WORK", "work", work],
-  ["04 — SKILLS", "skills", skills],
+  ["02 — WORK", "work", work],
+  ["03 — EDUCATION", "education", education],
 ];
 
 export default function About() {
