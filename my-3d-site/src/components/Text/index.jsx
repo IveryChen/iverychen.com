@@ -68,7 +68,7 @@ function render(props, ref) {
   return (
     <Text
       color="gray.0"
-      fontFamily="InterVariable"
+      fontFamily="InterVariable, sans-serif"
       fontSize="14px"
       fontWeight={600}
       lineHeight={1.5}
