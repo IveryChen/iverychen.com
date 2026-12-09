@@ -1,6 +1,4 @@
 import styled from "@emotion/styled";
-import { animated, useSpring } from "@react-spring/web";
-import { map } from "lodash";
 import React from "react";
 
 import images from "../../imageImports";
@@ -10,37 +8,36 @@ import Text from "../Text";
 
 const StyledImageBox = styled(Box)`
   min-height: 30vh;
+  border-bottom: 1px solid black;
 
   @media (min-width: 768px) {
     min-height: 92vh;
+    border-bottom: 0;
+    border-right: 1px solid black;
+  }
+`;
+
+const StyledAbout = styled(Box)`
+  display: grid;
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 `;
 
 const StyledSection = styled(Box)`
-  display: flex;
-  flex-direction: column;
-
-  @media (min-width: 768px) {
-    flex-direction: row;
-  }
-`;
-
-const StyledSectionBox = styled(Box)`
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: #dad0fb;
-    color: black;
-  }
+  min-width: 0;
+  padding: 20px clamp(16px, 3vw, 44px);
+  border-bottom: 1px solid black;
 `;
 
 const introduction = [
+  ["I’m Ivery, a software engineer and 3D artist."],
   [
-    "My name is Ivery and I'm a full-stack software engineer, tech artist, 3D animator, and ARVR/Graphics Unity Developer.",
+    "I like to play with fabrics, textures, patterns, the human figure, and interior spaces across photography, sketching, and Blender.",
   ],
-  [" I love creative tools, ARVR, and anything 3D + Interactive."],
   [
-    " I also do fashion photography, make animated films, watch movies, work out and eat good Chinese food.",
+    "My inspiration comes from real life. I think there’s nothing more beautiful than the ordinary.",
   ],
 ];
 
@@ -73,119 +70,56 @@ const config = [
   ["04 — SKILLS", "skills", skills],
 ];
 
-const AnimatedText = ({ line, index, isOpen }) => {
-  const props = useSpring({
-    opacity: isOpen ? 1 : 0,
-    transform: isOpen ? "translateY(0)" : "translateY(10px)",
-    config: { tension: 220, friction: 120 },
-    delay: index * 100,
-  });
-
+export default function About() {
   return (
-    <animated.div style={props}>
-      <Text fontStyle="italic" fontWeight={500} lineHeight={2} textAlign="left">
-        {line}
-      </Text>
-    </animated.div>
-  );
-};
-
-export default class About extends React.PureComponent {
-  state = { expandedSection: null, hoverExpandedSection: null };
-
-  onHoverEnterSection = (section) => {
-    this.setState({ hoverExpandedSection: section });
-  };
-
-  onHoverLeaveSection = () => this.setState({ hoverExpandedSection: null });
-
-  toggleSection = (section) => {
-    this.setState((state) => ({
-      expandedSection: state.expandedSection === section ? null : section,
-    }));
-  };
-
-  render() {
-    const { expandedSection, hoverExpandedSection } = this.state;
-
-    const animationStyle = (isOpen) => ({
-      height: isOpen ? "auto" : "0",
-      opacity: isOpen ? 1 : 0,
-      overflow: "hidden",
-      transition: "height 0.5s ease, opacity 0.5s ease",
-    });
-
-    return (
-      <Box display="grid" overflow="hidden">
-        <StyledSection>
-          <StyledSection borderBottom="1px solid black">
-            <StyledImageBox
-              borderRight="1px solid black"
-              position="relative"
-              width="100vw"
+    <StyledAbout>
+      <StyledImageBox position="relative">
+        <img
+          alt="Ivery's profile pic"
+          src={images["ivery"]}
+          style={{
+            height: "100%",
+            left: 0,
+            objectFit: "cover",
+            position: "absolute",
+            top: 0,
+            width: "100%",
+          }}
+        />
+      </StyledImageBox>
+      <Box minWidth={0}>
+        {config.map(([title, type, data]) => (
+          <StyledSection as="section" aria-labelledby={type} key={type}>
+            <Text
+              as="h2"
+              id={type}
+              fontSize={19}
+              fontWeight={600}
+              mb="12px"
+              mt={0}
+              textAlign="left"
             >
-              <img
-                alt="Ivery's profile pic"
-                style={{
-                  height: "100%",
-                  left: 0,
-                  objectFit: "cover",
-                  position: "absolute",
-                  top: 0,
-                  width: "100%",
-                }}
-                src={images["ivery"]}
-              />
-            </StyledImageBox>
-          </StyledSection>
-          <Box>
-            {map(config, ([title, type, data], index) => (
-              <StyledSectionBox
-                borderBottom="1px solid black"
-                display="flex"
-                color="dimgray"
-                flexDirection="column"
-                key={type}
-                onClick={() => this.toggleSection(type)}
-                onMouseEnter={() => this.onHoverEnterSection(type)}
-                onMouseLeave={this.onHoverLeaveSection}
-                p="14px"
-              >
+              {title}
+            </Text>
+            <Box display="grid" gap={8} maxWidth="62ch">
+              {data.map(([line]) => (
                 <Text
-                  color="inherit"
-                  fontWeight={500}
-                  fontSize={24}
+                  as="p"
+                  fontSize={16}
+                  fontWeight={400}
+                  key={line}
+                  lineHeight={1.55}
+                  m={0}
                   textAlign="left"
-                  width={1600}
                 >
-                  {title}
+                  {line.trimStart()}
                 </Text>
-                <animated.div
-                  style={animationStyle(
-                    expandedSection === type || hoverExpandedSection === type
-                  )}
-                >
-                  {(expandedSection === type ||
-                    hoverExpandedSection === type) && (
-                    <Box display="grid" py="10px">
-                      {map(data, (line, index) => (
-                        <AnimatedText
-                          key={index}
-                          line={line}
-                          index={index}
-                          isOpen={
-                            expandedSection === type ||
-                            hoverExpandedSection === type
-                          }
-                        />
-                      ))}
-                    </Box>
-                  )}
-                </animated.div>
-              </StyledSectionBox>
-            ))}
-          </Box>
-        </StyledSection>
+              ))}
+            </Box>
+          </StyledSection>
+        ))}
+      </Box>
+      {/*
         <img
           src={images["smiley_balloon"]}
           alt={"smiley balloon"}
@@ -198,7 +132,7 @@ export default class About extends React.PureComponent {
             transition: "filter 0.3s ease-out",
           }}
         />
-      </Box>
-    );
-  }
+      */}
+    </StyledAbout>
+  );
 }
