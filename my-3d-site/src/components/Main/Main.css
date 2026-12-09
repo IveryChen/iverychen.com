@@ -13,6 +13,10 @@
 
 .featured-figure figcaption {
   margin-top: 8px;
+}
+
+.featured-figure figcaption,
+.archive-caption {
   font-size: 0.875rem;
   line-height: 1.4;
   text-align: left;
@@ -92,7 +96,24 @@
   --archive-lead-width: calc((200% - 2 * var(--archive-gap) / 9) / 3);
   display: grid;
   grid-template-columns: minmax(0, var(--archive-lead-width)) minmax(0, 1fr);
-  gap: var(--archive-gap);
+  gap: 8px var(--archive-gap);
+}
+
+.archive-caption {
+  grid-row: 2;
+  margin: 0;
+}
+
+.archive-caption-lead {
+  grid-column: 1;
+}
+
+.archive-caption-support {
+  grid-column: 2;
+}
+
+.archive-caption-group {
+  grid-column: 1 / -1;
 }
 
 .archive-lead {
@@ -138,11 +159,30 @@
   object-fit: cover;
 }
 
+.vimeo-works {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+
+.vimeo-tile {
+  cursor: pointer;
+}
+
+.vimeo-tile img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 @media (max-width: 600px) {
   .featured-photos,
   .archive-group,
   .archive-group:nth-child(even) {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-caption {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .archive-group:nth-child(even) .archive-lead,

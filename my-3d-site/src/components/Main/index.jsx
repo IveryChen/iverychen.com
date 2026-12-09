@@ -80,6 +80,19 @@ const additionalWorks = [
   },
 ];
 
+const vimeoWorks = [
+  {
+    url: "https://vimeo.com/507393886",
+    title: "Walking Man",
+    thumbnail: "https://i.vimeocdn.com/video/1050178529-6f9d90fb5b89b7da9aa797205f621db4e62e184842c262530dc33e14e1d28d4b-d_960?region=us",
+  },
+  {
+    url: "https://vimeo.com/507346535",
+    title: "Talking to Myself",
+    thumbnail: "https://i.vimeocdn.com/video/1050086771-ca3d47234e772cff06a8acaa50a12979a78c53595b94e428ba1c0d0a741bc370-d_960?region=us",
+  },
+];
+
 function FeaturedWork({ work, onOpen }) {
   return (
     <figure className="featured-figure">
@@ -140,6 +153,22 @@ export default function MainPage() {
         ))}
       </section>
       <VideoPlayerContainer groups={archiveGroups} onOpen={openWork} />
+      <section aria-label="Films on Vimeo" className="featured-photos vimeo-works">
+        {vimeoWorks.map((work) => (
+          <figure className="featured-figure" key={work.url}>
+            <a
+              aria-label={`Watch ${work.title} on Vimeo (opens in a new tab)`}
+              className="featured-photo vimeo-tile"
+              href={work.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <img alt="" loading="lazy" src={work.thumbnail} />
+            </a>
+            <figcaption><cite>{work.title}</cite>, 2021</figcaption>
+          </figure>
+        ))}
+      </section>
       <dialog
         aria-label={selectedWork?.title || "Featured work"}
         className="featured-photo-dialog"
